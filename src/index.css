@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+
+/* Cores do site. A IA e o editor visual ajustam estes valores. */
+@theme {
+  --color-brand: #002a66;
+  --color-brand-contrast: #000000;
+  --color-accent: #5188f5;
+  --color-surface: #377a8b;
+  --color-ink: #000000;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Sora', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/*
+ * Acabamento derivado das cores acima (muda sozinho quando a marca muda):
+ * texto secundário (muted), linhas, sombras e raios. Use como classes do
+ * Tailwind: text-muted, border-line, shadow-soft, shadow-lift, shadow-brand,
+ * rounded-card.
+ */
+@theme inline {
+  --color-muted: color-mix(in oklab, var(--color-ink) 68%, white);
+  --color-line: color-mix(in oklab, var(--color-ink) 10%, transparent);
+  --radius-card: 1.25rem;
+  --shadow-soft: 0 1px 2px rgb(16 24 40 / 0.04), 0 4px 16px -4px rgb(16 24 40 / 0.08);
+  --shadow-lift: 0 18px 40px -16px rgb(16 24 40 / 0.25);
+  --shadow-brand: 0 14px 34px -12px color-mix(in oklab, var(--color-brand) 55%, transparent);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-surface text-ink antialiased;
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

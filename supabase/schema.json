@@ -1,0 +1,461 @@
+{
+  "version": 1,
+  "tables": [
+    {
+      "name": "categorias",
+      "columns": [
+        {
+          "name": "nome",
+          "type": "text",
+          "nullable": false,
+          "unique": false
+        },
+        {
+          "name": "ordem",
+          "type": "integer",
+          "nullable": false,
+          "unique": false,
+          "default": {
+            "kind": "literal",
+            "value": 0
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "ordem"
+          ],
+          "unique": false
+        }
+      ],
+      "access": "team_public"
+    },
+    {
+      "name": "itens",
+      "columns": [
+        {
+          "name": "nome",
+          "type": "text",
+          "nullable": false,
+          "unique": false
+        },
+        {
+          "name": "tipo",
+          "type": "text",
+          "nullable": false,
+          "unique": false,
+          "default": {
+            "kind": "literal",
+            "value": "produto"
+          }
+        },
+        {
+          "name": "descricao",
+          "type": "text",
+          "nullable": true,
+          "unique": false
+        },
+        {
+          "name": "preco",
+          "type": "numeric",
+          "nullable": true,
+          "unique": false
+        },
+        {
+          "name": "preco_promocional",
+          "type": "numeric",
+          "nullable": true,
+          "unique": false
+        },
+        {
+          "name": "foto_url",
+          "type": "text",
+          "nullable": true,
+          "unique": false
+        },
+        {
+          "name": "categoria_id",
+          "type": "uuid",
+          "nullable": true,
+          "unique": false,
+          "references": {
+            "table": "categorias",
+            "onDelete": "set null"
+          }
+        },
+        {
+          "name": "destaque",
+          "type": "boolean",
+          "nullable": false,
+          "unique": false,
+          "default": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "ativo",
+          "type": "boolean",
+          "nullable": false,
+          "unique": false,
+          "default": {
+            "kind": "literal",
+            "value": true
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "nome"
+          ],
+          "unique": false
+        }
+      ],
+      "access": "team_public"
+    },
+    {
+      "name": "contatos",
+      "columns": [
+        {
+          "name": "nome",
+          "type": "text",
+          "nullable": false,
+          "unique": false
+        },
+        {
+          "name": "telefone",
+          "type": "text",
+          "nullable": true,
+          "unique": false
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "nullable": true,
+          "unique": false
+        },
+        {
+          "name": "mensagem",
+          "type": "text",
+          "nullable": false,
+          "unique": false
+        },
+        {
+          "name": "assunto",
+          "type": "text",
+          "nullable": false,
+          "unique": false,
+          "default": {
+            "kind": "literal",
+            "value": "contato"
+          }
+        },
+        {
+          "name": "item",
+          "type": "text",
+          "nullable": true,
+          "unique": false
+        },
+        {
+          "name": "atendido",
+          "type": "boolean",
+          "nullable": false,
+          "unique": false,
+          "default": {
+            "kind": "literal",
+            "value": false
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "created_at"
+          ],
+          "unique": false
+        }
+      ],
+      "access": "public_submit"
+    },
+    {
+      "name": "movimentos",
+      "columns": [
+        {
+          "name": "item_id",
+          "type": "uuid",
+          "nullable": false,
+          "unique": false,
+          "references": {
+            "table": "itens",
+            "onDelete": "cascade"
+          }
+        },
+        {
+          "name": "tipo",
+          "type": "text",
+          "nullable": false,
+          "unique": false
+        },
+        {
+          "name": "quantidade",
+          "type": "integer",
+          "nullable": false,
+          "unique": false
+        },
+        {
+          "name": "motivo",
+          "type": "text",
+          "nullable": true,
+          "unique": false
+        },
+        {
+          "name": "pedido_id",
+          "type": "uuid",
+          "nullable": true,
+          "unique": false
+        }
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "item_id"
+          ],
+          "unique": false
+        },
+        {
+          "columns": [
+            "pedido_id"
+          ],
+          "unique": false
+        }
+      ],
+      "access": "team_only"
+    },
+    {
+      "name": "estoque_minimo",
+      "columns": [
+        {
+          "name": "item_id",
+          "type": "uuid",
+          "nullable": false,
+          "unique": true,
+          "references": {
+            "table": "itens",
+            "onDelete": "cascade"
+          }
+        },
+        {
+          "name": "minimo",
+          "type": "integer",
+          "nullable": false,
+          "unique": false,
+          "default": {
+            "kind": "literal",
+            "value": 0
+          }
+        }
+      ],
+      "indexes": [],
+      "access": "team_only"
+    },
+    {
+      "name": "clientes",
+      "columns": [
+        {
+          "name": "nome",
+          "type": "text",
+          "nullable": false,
+          "unique": false
+        },
+        {
+          "name": "telefone",
+          "type": "text",
+          "nullable": true,
+          "unique": true
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "nullable": true,
+          "unique": false
+        },
+        {
+          "name": "observacoes",
+          "type": "text",
+          "nullable": true,
+          "unique": false
+        }
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "nome"
+          ],
+          "unique": false
+        }
+      ],
+      "access": "team_only"
+    },
+    {
+      "name": "profissionais",
+      "columns": [
+        {
+          "name": "nome",
+          "type": "text",
+          "nullable": false,
+          "unique": false
+        },
+        {
+          "name": "ativo",
+          "type": "boolean",
+          "nullable": false,
+          "unique": false,
+          "default": {
+            "kind": "literal",
+            "value": true
+          }
+        }
+      ],
+      "indexes": [],
+      "access": "team_public"
+    },
+    {
+      "name": "agendamentos",
+      "columns": [
+        {
+          "name": "servico",
+          "type": "text",
+          "nullable": false,
+          "unique": false
+        },
+        {
+          "name": "item_id",
+          "type": "uuid",
+          "nullable": true,
+          "unique": false,
+          "references": {
+            "table": "itens",
+            "onDelete": "set null"
+          }
+        },
+        {
+          "name": "profissional_id",
+          "type": "uuid",
+          "nullable": true,
+          "unique": false,
+          "references": {
+            "table": "profissionais",
+            "onDelete": "set null"
+          }
+        },
+        {
+          "name": "inicio",
+          "type": "timestamptz",
+          "nullable": false,
+          "unique": false
+        },
+        {
+          "name": "fim",
+          "type": "timestamptz",
+          "nullable": false,
+          "unique": false
+        },
+        {
+          "name": "cliente_nome",
+          "type": "text",
+          "nullable": false,
+          "unique": false
+        },
+        {
+          "name": "cliente_telefone",
+          "type": "text",
+          "nullable": true,
+          "unique": false
+        },
+        {
+          "name": "cliente_id",
+          "type": "uuid",
+          "nullable": true,
+          "unique": false,
+          "references": {
+            "table": "clientes",
+            "onDelete": "set null"
+          }
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "unique": false,
+          "default": {
+            "kind": "literal",
+            "value": "solicitado"
+          }
+        },
+        {
+          "name": "observacao",
+          "type": "text",
+          "nullable": true,
+          "unique": false
+        }
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "inicio"
+          ],
+          "unique": false
+        }
+      ],
+      "access": "public_submit"
+    },
+    {
+      "name": "ocupados",
+      "columns": [
+        {
+          "name": "profissional_id",
+          "type": "uuid",
+          "nullable": false,
+          "unique": false,
+          "references": {
+            "table": "profissionais",
+            "onDelete": "cascade"
+          }
+        },
+        {
+          "name": "inicio",
+          "type": "timestamptz",
+          "nullable": false,
+          "unique": false
+        },
+        {
+          "name": "fim",
+          "type": "timestamptz",
+          "nullable": false,
+          "unique": false
+        },
+        {
+          "name": "agendamento_id",
+          "type": "uuid",
+          "nullable": true,
+          "unique": false,
+          "references": {
+            "table": "agendamentos",
+            "onDelete": "cascade"
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "inicio"
+          ],
+          "unique": false
+        }
+      ],
+      "access": "team_public"
+    }
+  ]
+}

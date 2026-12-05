@@ -1,0 +1,388 @@
+{
+  "version": 1,
+  "segment": "loja",
+  "name": "teste",
+  "catalog": {
+    "title": "Produtos",
+    "singular": "Produto",
+    "itemKind": "produto"
+  },
+  "modules": [
+    "catalogo",
+    "contato",
+    "estoque",
+    "clientes",
+    "agendamentos",
+    "resultados"
+  ],
+  "planned": [],
+  "home": {
+    "headline": "Produtos selecionados para você",
+    "subheadline": "Veja o catálogo e fale com a gente pelo WhatsApp.",
+    "cta": "Ver produtos"
+  },
+  "contact": {
+    "whatsapp": "48 992181517",
+    "phone": "",
+    "email": "",
+    "address": "",
+    "hours": ""
+  },
+  "whatsappMessage": "Olá! Tenho interesse no produto {item}.",
+  "resources": [
+    {
+      "table": "itens",
+      "path": "/painel/itens",
+      "title": "Produtos",
+      "singular": "Produto",
+      "fields": [
+        {
+          "name": "nome",
+          "label": "Nome",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "tipo",
+          "label": "Tipo",
+          "type": "select",
+          "required": true,
+          "options": [
+            {
+              "value": "produto",
+              "label": "Produto"
+            },
+            {
+              "value": "servico",
+              "label": "Serviço"
+            }
+          ]
+        },
+        {
+          "name": "categoria_id",
+          "label": "Categoria",
+          "type": "ref",
+          "ref": {
+            "table": "categorias",
+            "labelField": "nome"
+          }
+        },
+        {
+          "name": "descricao",
+          "label": "Descrição",
+          "type": "longtext"
+        },
+        {
+          "name": "preco",
+          "label": "Preço",
+          "type": "money"
+        },
+        {
+          "name": "preco_promocional",
+          "label": "Preço promocional",
+          "type": "money"
+        },
+        {
+          "name": "foto_url",
+          "label": "Endereço da foto",
+          "type": "text"
+        },
+        {
+          "name": "destaque",
+          "label": "Destaque na página inicial",
+          "type": "boolean"
+        },
+        {
+          "name": "ativo",
+          "label": "Aparece no site",
+          "type": "boolean"
+        }
+      ],
+      "listFields": [
+        "nome",
+        "categoria_id",
+        "preco",
+        "preco_promocional",
+        "ativo"
+      ],
+      "order": {
+        "field": "nome",
+        "ascending": true
+      }
+    },
+    {
+      "table": "categorias",
+      "path": "/painel/categorias",
+      "title": "Categorias",
+      "singular": "Categoria",
+      "fields": [
+        {
+          "name": "nome",
+          "label": "Nome",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "ordem",
+          "label": "Ordem no site",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "listFields": [
+        "nome",
+        "ordem"
+      ],
+      "order": {
+        "field": "ordem",
+        "ascending": true
+      }
+    },
+    {
+      "table": "contatos",
+      "path": "/painel/mensagens",
+      "title": "Mensagens recebidas",
+      "singular": "Mensagem",
+      "fields": [
+        {
+          "name": "nome",
+          "label": "Nome",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "telefone",
+          "label": "Telefone",
+          "type": "text"
+        },
+        {
+          "name": "email",
+          "label": "E-mail",
+          "type": "text"
+        },
+        {
+          "name": "assunto",
+          "label": "Assunto",
+          "type": "select",
+          "required": true,
+          "options": [
+            {
+              "value": "contato",
+              "label": "Contato"
+            },
+            {
+              "value": "orcamento",
+              "label": "Orçamento"
+            }
+          ]
+        },
+        {
+          "name": "item",
+          "label": "Produto ou serviço",
+          "type": "text"
+        },
+        {
+          "name": "mensagem",
+          "label": "Mensagem",
+          "type": "longtext",
+          "required": true
+        },
+        {
+          "name": "atendido",
+          "label": "Já atendido",
+          "type": "boolean"
+        }
+      ],
+      "listFields": [
+        "nome",
+        "assunto",
+        "item",
+        "telefone",
+        "atendido"
+      ],
+      "order": {
+        "field": "created_at",
+        "ascending": false
+      }
+    },
+    {
+      "table": "movimentos",
+      "path": "/painel/movimentos",
+      "title": "Entradas e saídas",
+      "singular": "Movimento",
+      "fields": [
+        {
+          "name": "item_id",
+          "label": "Produto",
+          "type": "ref",
+          "required": true,
+          "ref": {
+            "table": "itens",
+            "labelField": "nome"
+          }
+        },
+        {
+          "name": "tipo",
+          "label": "Tipo",
+          "type": "select",
+          "required": true,
+          "options": [
+            {
+              "value": "entrada",
+              "label": "Entrada"
+            },
+            {
+              "value": "saida",
+              "label": "Saída"
+            }
+          ]
+        },
+        {
+          "name": "quantidade",
+          "label": "Quantidade",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "motivo",
+          "label": "Motivo",
+          "type": "text"
+        }
+      ],
+      "listFields": [
+        "item_id",
+        "tipo",
+        "quantidade",
+        "motivo"
+      ],
+      "order": {
+        "field": "created_at",
+        "ascending": false
+      }
+    },
+    {
+      "table": "estoque_minimo",
+      "path": "/painel/estoque-minimo",
+      "title": "Estoque mínimo",
+      "singular": "Mínimo",
+      "fields": [
+        {
+          "name": "item_id",
+          "label": "Produto",
+          "type": "ref",
+          "required": true,
+          "ref": {
+            "table": "itens",
+            "labelField": "nome"
+          }
+        },
+        {
+          "name": "minimo",
+          "label": "Quantidade mínima",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "listFields": [
+        "item_id",
+        "minimo"
+      ],
+      "order": {
+        "field": "created_at",
+        "ascending": true
+      }
+    },
+    {
+      "table": "clientes",
+      "path": "/painel/clientes",
+      "title": "Clientes",
+      "singular": "Cliente",
+      "fields": [
+        {
+          "name": "nome",
+          "label": "Nome",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "telefone",
+          "label": "Telefone ou WhatsApp",
+          "type": "phone"
+        },
+        {
+          "name": "email",
+          "label": "E-mail",
+          "type": "text"
+        },
+        {
+          "name": "observacoes",
+          "label": "Observações",
+          "type": "longtext"
+        }
+      ],
+      "listFields": [
+        "nome",
+        "telefone",
+        "email"
+      ],
+      "order": {
+        "field": "nome",
+        "ascending": true
+      }
+    },
+    {
+      "table": "profissionais",
+      "path": "/painel/profissionais",
+      "title": "Profissionais",
+      "singular": "Profissional",
+      "fields": [
+        {
+          "name": "nome",
+          "label": "Nome",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "ativo",
+          "label": "Atende",
+          "type": "boolean"
+        }
+      ],
+      "listFields": [
+        "nome",
+        "ativo"
+      ],
+      "order": {
+        "field": "nome",
+        "ascending": true
+      }
+    }
+  ],
+  "adminPages": [
+    {
+      "path": "/painel/estoque",
+      "title": "Estoque"
+    },
+    {
+      "path": "/painel/historico",
+      "title": "Histórico"
+    },
+    {
+      "path": "/painel/agenda",
+      "title": "Agenda"
+    }
+  ],
+  "agenda": {
+    "abre": "09:00",
+    "fecha": "18:00",
+    "duracaoMin": 60,
+    "dias": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  }
+}
